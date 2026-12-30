@@ -4,5 +4,6 @@ import habitudes from './pages/habitudes.js';
 import todo from './pages/todo.js';
 import agenda from './pages/agenda.js';
 import budget from './pages/budget.js';
+import envies from './pages/envies.js';
 
-export default [accueil, habitudes, todo, agenda, budget];
+export default [accueil, habitudes, todo, agenda, budget, envies];

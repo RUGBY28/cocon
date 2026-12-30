@@ -10,6 +10,12 @@ const ouvrirBase = () => new Promise((ok, non) => {
 let base;
 export const lire = (cle) => new Promise((ok, non) => { const r = base.transaction('donnees').objectStore('donnees').get(cle); r.onsuccess = () => ok(r.result); r.onerror = () => non(r.error); });
 export const ecrire = (cle, v) => new Promise((ok, non) => { const t = base.transaction('donnees', 'readwrite'); t.objectStore('donnees').put(v, cle); t.oncomplete = () => ok(); t.onerror = t.onabort = () => non(t.error); });
+export const effacer = (cle) => new Promise((ok, non) => { const t = base.transaction('donnees', 'readwrite'); t.objectStore('donnees').delete(cle); t.oncomplete = () => ok(); t.onerror = t.onabort = () => non(t.error); });
+export const lirePhotos = () => new Promise((ok, non) => {
+  const l = [], t = base.transaction('donnees'), r = t.objectStore('donnees').openCursor(IDBKeyRange.bound('photo:', 'photo:\uffff'));
+  r.onsuccess = () => { const c = r.result; if (c) { l.push([c.key.slice(6), c.value]); c.continue(); } };
+  t.oncomplete = () => ok(l); t.onerror = t.onabort = () => non(t.error);
+});
 
 export let etat = etatNeuf();
 let abonne = () => {}, enErreur = () => {};
@@ -34,6 +40,8 @@ export function modifier(f) {
   enregistrer(); abonne();
   return () => { etat = avant; enregistrer(); abonne(); };
 }
+// Pendant la frappe : enregistre sans réafficher, pour garder le curseur en place.
+export function noterEnSilence(f) { f(etat); return enregistrer(); }
 export async function remplacer(nouveau) {
   await ecrire('avant-restauration', structuredClone(etat));
   etat = migrer(nouveau);

@@ -3,6 +3,7 @@ import { etat, charger, surChangement, surErreur } from './stockage.js';
 import { html, icone, brancher, rafraichirFenetres, message } from './ui.js';
 import { bienvenue } from './bienvenue.js';
 import { ouvrirVerrou } from './verrou.js';
+import { chargerPhotos } from './photos.js';
 import { aujourdhui } from './dates.js';
 
 const vue = document.querySelector('#vue'), onglets = document.querySelector('#onglets');
@@ -11,17 +12,19 @@ let page = null, dernierJour = aujourdhui();
 function dessiner() {
   if (!etat.pret) { onglets.hidden = true; page = null; bienvenue(vue); return; }
   const suivante = pages.find((p) => p.id === location.hash.slice(1)) || pages[0];
-  const change = suivante !== page;
+  const change = suivante !== page, hauteur = scrollY;
   if (change) { page = suivante; page.arrivee?.(); }
   vue.className = `page-${page.id}`;
   vue.innerHTML = page.rendu();
   onglets.hidden = false;
   onglets.innerHTML = html`${pages.map((p) => html`<a href="#${p.id}" ${p === page ? html`aria-current="page"` : ''}><span>${icone(p.icone, 25)}</span>${p.nom}</a>`)}`;
   document.title = `${page.nom} · Cocon`;
-  if (change) scrollTo(0, 0);
+  page.dessinee?.(vue);
+  if (change) scrollTo(0, 0); else if (scrollY !== hauteur) scrollTo(0, hauteur);
 }
 
 brancher(vue, () => (etat.pret ? page.actions : {}));
+for (const quoi of ['input', 'change', 'submit']) vue.addEventListener(quoi, (e) => { if (etat.pret) page?.ecoute?.[quoi]?.(e); });
 vue.addEventListener('redessiner', dessiner);
 addEventListener('hashchange', dessiner);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && dernierJour !== aujourdhui()) { dernierJour = aujourdhui(); page?.arrivee?.(); dessiner(); } });
@@ -30,6 +33,7 @@ surErreur(() => message('Enregistrement impossible. Fais une sauvegarde.', 'Ferm
 
 try {
   await charger();
+  await chargerPhotos().catch((e) => console.warn('Photos indisponibles', e));
   await ouvrirVerrou();
   dessiner();
   navigator.storage?.persist?.();

@@ -16,7 +16,7 @@ const dep = (s, role, montant, date) => s.depenses.push({ id: String(Math.random
 test('exemple 1 500 € / 615 € respecté à l’euro', () => {
   const p = Object.fromEntries(B.proposer(1500, 615).map((l) => [l.nom, l.montant]));
   assert.deepEqual(p, { Loyer: 615, 'Assurance voiture': 70, 'Téléphone et internet': 35, 'Assurance habitation': 10, Abonnements: 15,
-    Courses: 220, Essence: 120, 'Loisirs et sorties': 90, 'Santé et beauté': 40, 'Vêtements': 40, 'Imprévus': 65, 'Épargne': 180 });
+    Courses: 220, Essence: 120, 'Loisirs et sorties': 90, 'Santé et beauté': 40, Shopping: 40, 'Imprévus': 65, 'Épargne': 180 });
 });
 test('la proposition ne dépasse jamais les revenus et les utilise en entier', () => {
   for (let r = 800; r <= 4000; r += 37.5) for (const l of [0, 350, 615, 900]) for (const c of [true, false]) {

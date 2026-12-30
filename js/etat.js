@@ -1,9 +1,12 @@
 // Forme des données enregistrées. Pour la changer : augmenter VERSION et ajouter une étape dans MIGRATIONS,
 // sans jamais supprimer ce qu'elle a déjà noté.
 import { revenus } from './budget.js';
+import { categoriesDepart } from './envies.js';
 
-export const VERSION = 1;
-export const MIGRATIONS = { /* 2: (s) => { s.nouveau ??= []; } */ };
+export const VERSION = 2;
+export const MIGRATIONS = {
+  2: (s) => { s.envies ??= []; s.categories ??= s.pret ? categoriesDepart(s.enveloppes || [], id) : []; }, // Want to buy
+};
 
 export const id = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2));
 
@@ -14,6 +17,7 @@ export const etatNeuf = () => ({
   emm: { objectifs: [], parMois: {} },
   imports: [], regles: {}, // relevés déjà lus, et où ranger chaque commerçant
   habitudes: [], themes: [], taches: [], rdv: [],
+  envies: [], categories: [], noteSans: '', envieDans: null, // Want to buy ; les photos sont gardées à part (photos.js)
   sauvegarde: { derniere: null, plusTard: null },
 });
 
@@ -33,6 +37,7 @@ export function demarrer(s, { prenom, revenu, emmenagement, lignes, mois, jour }
   const loyer = lignes.find((l) => l.role === 'loyer')?.montant || 0, assurance = lignes.find((l) => l.role === 'assurance')?.montant || 0;
   if (mois < emmenagement) s.emm.objectifs = [['Dépôt de garantie', loyer], ['Premier loyer', loyer], ['Meubles', 400], ['Assurance habitation', assurance]]
     .map(([nom, montant]) => ({ id: id(), nom, montant }));
+  s.categories = categoriesDepart(s.enveloppes, id);
   s.themes = ['Appart', 'Papiers', 'Perso'].map((nom) => ({ id: id(), nom }));
   s.sauvegarde.plusTard = jour || null;
   s.pret = true;

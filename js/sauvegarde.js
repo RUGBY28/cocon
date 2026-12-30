@@ -4,10 +4,11 @@ import { VERSION } from './etat.js';
 import { aujourdhui, ajouterJours, jourMois } from './dates.js';
 import { telecharger } from './calendrier.js';
 import { confirmer, message } from './ui.js';
+import { photosUtiles, photosValides, remettrePhotos } from './photos.js';
 
 const noter = () => { modifier((s) => { s.sauvegarde = { derniere: aujourdhui(), plusTard: null }; }); message('Sauvegardé'); };
 export async function sauvegarder() {
-  const fichier = new File([JSON.stringify({ appli: 'cocon', date: aujourdhui(), etat })], `cocon-${aujourdhui()}.json`, { type: 'application/json' });
+  const fichier = new File([JSON.stringify({ appli: 'cocon', date: aujourdhui(), etat, photos: photosUtiles() })], `cocon-${aujourdhui()}.json`, { type: 'application/json' });
   if (navigator.canShare?.({ files: [fichier] }) && navigator.maxTouchPoints > 1) {
     try { await navigator.share({ files: [fichier] }); return noter(); } catch (e) { if (e.name === 'AbortError') return; }
   }
@@ -18,7 +19,8 @@ export function verifier(texte) {
   const s = d?.appli === 'cocon' ? d.etat : null;
   const listes = ['revenus', 'enveloppes', 'depenses', 'habitudes', 'taches', 'rdv'];
   if (!s || !s.pret || !Number.isInteger(s.v) || !listes.every((l) => Array.isArray(s[l]))) return null;
-  return { date: d.date, etat: s };
+  if (![s.envies, s.categories].every((l) => l === undefined || Array.isArray(l))) return null; // absentes des anciennes sauvegardes
+  return { date: d.date, etat: s, photos: photosValides(d.photos) };
 }
 export function restaurer(vide) {
   const c = document.createElement('input');
@@ -29,6 +31,7 @@ export function restaurer(vide) {
     if (!d) return message('Ce fichier n’est pas une sauvegarde');
     if (d.etat.v > VERSION) return message('Mets d’abord l’appli à jour');
     if (!vide && !(await confirmer(`Restaurer la sauvegarde du ${jourMois(d.date)} ?`, 'Elle remplacera ce qui est noté ici.', 'Restaurer'))) return;
+    try { await remettrePhotos(d.photos); } catch { return message('Plus assez de place sur l’iPad'); }
     await remplacer(d.etat); message('Restauré');
   });
   c.click();

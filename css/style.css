@@ -9,7 +9,7 @@
 html { background: var(--fond); -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--encre); background: var(--fond); font: 400 17px/1.3 var(--texte); -webkit-font-smoothing: antialiased; }
 [hidden] { display: none !important; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 h1, h2, p, ol, dl, dd { margin: 0; }
 h1 { font: 400 42px/1.15 var(--titre); }
@@ -148,9 +148,43 @@ button:active:not(:disabled) { filter: brightness(.95); }
 .choix button { min-height: 50px; padding: 0 6px; border: 1px solid var(--trait); border-radius: 25px; background: var(--fond); font-weight: 700; }
 .choix .actif { background: var(--rose); border-color: var(--rose); }
 
+/* Want to buy */
+.somme { display: flex; align-items: baseline; gap: 16px; white-space: nowrap; color: var(--gris); }
+.somme strong { font: 400 40px/1.1 var(--titre); color: var(--encre); }
+.ajout { padding: 14px; border-radius: 28px; background: var(--rose-clair); display: flex; gap: 10px; }
+.ajout [name="nom"] { flex: 1; } .ajout [name="prix"] { width: 108px; flex: none; } .ajout select { width: 186px; flex: none; }
+.ajout .principal { min-height: 54px; padding: 0 24px 0 16px; flex: none; }
+.rayon { gap: 0; overflow: hidden; }
+.rayon > header { min-height: 56px; padding: 4px 6px 4px 20px; display: flex; align-items: center; gap: 10px; }
+.rayon > header h2 { flex: 1; min-width: 0; font-size: 18px; overflow-wrap: anywhere; } .rayon > header b { white-space: nowrap; }
+.rayon > header:not(:has(button)) { padding-right: 18px; } .rayon .rond.nu { color: inherit; }
+.envie { display: flex; align-items: flex-start; padding: 6px 16px 6px 0; }
+.envie + .envie, .envie + .vrac { border-top: 1px solid var(--trait); }
+.envie .case { align-self: flex-start; min-height: 48px; }
+.envie > div { flex: 1; min-width: 0; }
+.vignette { padding: 0; margin: 6px 12px 6px 2px; border: 0; background: none; flex: none; } .vignette img { display: block; width: 64px; height: 64px; border-radius: 17px; object-fit: cover; background: var(--creux); }
+.envie .nom { width: 100%; min-height: 48px; padding: 4px 0 4px 6px; border: 0; background: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-weight: 600; }
+.vignette + div .nom { padding-left: 0; } .vignette + div .etoiles { margin-left: -9px; }
+.envie .nom span { min-width: 0; overflow-wrap: anywhere; } .envie .nom b { white-space: nowrap; }
+.bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 8px; }
+.etoiles { display: flex; margin-left: -3px; flex: none; width: 210px; max-width: 100%; }
+.etoiles button { flex: 0 1 42px; min-width: 0; height: 44px; padding: 0; border: 0; background: none; color: #B98E8E; display: flex; align-items: center; justify-content: center; }
+.etoiles .pleine { color: var(--rose-moyen); } .etoiles .pleine .ic { fill: currentColor; }
+.repere { margin: 4px 0 6px; padding: 4px 12px; border-radius: 14px; font-size: 14px; font-weight: 700; white-space: nowrap; background: #EFE3D6; color: #6B4F50; } .repere.oui { background: #E1E9D6; color: #43532F; }
+.vrac { padding: 10px 14px 12px; }
+textarea { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--fond); line-height: 1.4; resize: none; overflow: hidden; -webkit-appearance: none; appearance: none; } textarea::placeholder { color: var(--gris); }
+.fiche { display: flex; gap: 18px; } .fiche > div:last-child { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.cadre { width: 160px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.photo { width: 100%; flex: 1; min-height: 136px; padding: 10px; border: 1px solid var(--trait); border-radius: 24px; background: var(--carte); color: var(--prune); font-size: 16px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.photo img { width: 100%; height: 120px; border-radius: 16px; object-fit: cover; }
+.cote.prix { grid-template-columns: 160px minmax(0, 1fr); } .cote select { width: 100%; }
+.avec { display: flex; align-items: flex-end; gap: 8px; } .avec .champ { flex: 1; } .avec .rond { width: 54px; height: 54px; border: 0; border-radius: 27px; background: var(--rose); color: inherit; }
+.couleurs { display: flex; flex-wrap: wrap; gap: 5px; } .couleurs label { position: relative; } .couleurs input { position: absolute; inset: 0; margin: 0; opacity: 0; }
+.couleurs i { display: block; width: 46px; height: 46px; border: 1px solid var(--trait); border-radius: 23px; } .couleurs input:checked + i { box-shadow: inset 0 0 0 3px var(--prune); } .couleurs input:focus-visible + i { outline: 3px solid var(--prune); outline-offset: 2px; }
+
 /* Onglets */
 #onglets { position: fixed; z-index: 5; inset: auto 0 0; height: calc(88px + var(--bas)); padding: 10px 12px 0; display: flex; justify-content: center; gap: 24px; background: var(--carte); border-top: 1px solid var(--trait); }
-#onglets a { width: 108px; height: 60px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--gris); font-size: 14px; font-weight: 600; text-decoration: none; -webkit-touch-callout: none; }
+#onglets a { width: 108px; height: 60px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--gris); font-size: 14px; font-weight: 600; text-align: center; line-height: 1.15; text-decoration: none; -webkit-touch-callout: none; }
 #onglets span { width: 66px; height: 34px; border-radius: 17px; display: flex; align-items: center; justify-content: center; }
 #onglets [aria-current] { color: var(--prune); font-weight: 700; }
 #onglets [aria-current] span { background: var(--rose-clair); }
@@ -253,7 +287,10 @@ select { padding-right: 40px; background: var(--carte) url("data:image/svg+xml,%
   #vue { padding-left: 18px; padding-right: 18px; }
   .colonnes, .grille { grid-template-columns: minmax(0, 1fr); }
   .haut, .resume { flex-wrap: wrap; } .resume dl { gap: 22px; }
-  #onglets { gap: 0; } #onglets a { width: 20%; }
+  #onglets { gap: 0; } #onglets a { width: 16.66%; font-size: 12px; } #onglets span { width: 48px; }
+  .rayons .colonne { display: contents; }
+  .ajout { flex-wrap: wrap; } .ajout [name="nom"] { flex: 1 0 100%; } .ajout select { flex: 1; width: 120px; }
+  .fiche { flex-direction: column; }
 }
 @media (min-width: 701px) and (max-width: 960px) {
   .colonnes, .grille { gap: 24px 22px; }

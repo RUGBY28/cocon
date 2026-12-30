@@ -153,7 +153,7 @@ export function enregistrer(s, { compte, nom, format, jour }, items) {
     if (l.etat === 'deja') {
       const d = (l.vers === 'epargne' ? s.versements : s.depenses).find((x) => x.id === l.avec);
       if (l.vers === 'epargne') d.releve = { import: i };
-      else { d.releve = { import: i, montant: d.montant, auto: !!d.auto }; d.montant = -l.montant; d.auto = false; d.libelle ??= l.nom; d.cle = l.cle; }
+      else { d.releve = { import: i, montant: d.montant, auto: !!d.auto, ...(d.libelle ? { libelle: d.libelle } : {}) }; d.montant = -l.montant; d.auto = false; d.libelle ??= l.nom; d.cle = l.cle; }
     } else if (l.vers === 'epargne') {
       const livret = livretPour(s, l);
       s.versements.push({ id: id(), date: l.date, montant: -l.montant, livret: livret?.id || null, import: i });
@@ -165,7 +165,7 @@ export function enregistrer(s, { compte, nom, format, jour }, items) {
 }
 export function annulerImport(s, i) {
   s.depenses = s.depenses.filter((d) => d.import !== i);
-  for (const d of s.depenses) if (d.releve?.import === i) { d.montant = d.releve.montant; d.auto = d.releve.auto; delete d.releve; delete d.libelle; delete d.cle; }
+  for (const d of s.depenses) if (d.releve?.import === i) { d.montant = d.releve.montant; d.auto = d.releve.auto; if (d.releve.libelle) d.libelle = d.releve.libelle; else delete d.libelle; delete d.releve; delete d.cle; }
   for (const v of s.versements) if (v.import === i) { const l = s.livrets.find((x) => x.id === v.livret); if (l) l.montant = Math.max(0, B.arrondi(l.montant - v.montant)); }
   s.versements = s.versements.filter((v) => v.import !== i);
   for (const v of s.versements) if (v.releve?.import === i) delete v.releve;

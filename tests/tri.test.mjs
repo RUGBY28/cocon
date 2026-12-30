@@ -22,7 +22,7 @@ test('noms lisibles', () => {
 test('chaque ligne BNP va au bon endroit', async () => {
   const s = creer(), { items } = await bnp(s);
   const ou = items.map((l) => (l.etat === 'verifier' ? '?' : s.enveloppes.find((e) => e.id === l.vers)?.nom || l.vers));
-  assert.deepEqual(ou, ['recu', 'Loyer', 'Téléphone et internet', 'Courses', 'Essence', 'interne', 'epargne', '?', 'Santé et beauté', 'Vêtements', 'Courses', 'Courses', '?']);
+  assert.deepEqual(ou, ['recu', 'Loyer', 'Téléphone et internet', 'Courses', 'Essence', 'interne', 'epargne', '?', 'Santé et beauté', 'Shopping', 'Courses', 'Courses', '?']);
 });
 test('import complet : dépenses, épargne, virement neutre, remboursement', async () => {
   const s = creer(); s.livrets.push({ id: 'l', nom: 'Livret A', montant: 500 });

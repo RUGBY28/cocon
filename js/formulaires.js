@@ -16,7 +16,7 @@ export const ajouter = () => depense(null, { rapide: true });
 const genres = (actif) => html`<div class="segment" role="group" aria-label="Quoi ajouter">${[['depense', 'Dépense'], ['tache', 'Tâche'], ['rdv', 'Rendez-vous']].map(([g, t]) => html`<button type="button" class="${g === actif ? 'actif' : ''}" aria-pressed="${g === actif ? 'true' : 'false'}" data-a="vers" data-i="${g}">${t}</button>`)}</div>`;
 const vers = (ouvrir) => ({ vers: (g, b) => { b.closest('dialog').close(); ({ depense, tache, rdv })[g](null, { rapide: true }); }, ...ouvrir });
 
-export function depense(i, { rapide, enveloppe, mois } = {}) {
+export function depense(i, { rapide, enveloppe, mois, montant: propose, libelle, fait } = {}) {
   const d = i && trouver(etat.depenses, i), jour = aujourdhui(), hier = ajouterJours(jour, -1);
   const m = d ? moisDe(d.date) : mois || moisDe(jour);
   const lignes = B.enveloppesDuMois(etat, m, 'variable');
@@ -28,7 +28,7 @@ export function depense(i, { rapide, enveloppe, mois } = {}) {
   const date = d?.date || (m === moisDe(jour) ? jour : `${m}-01`);
   const quand = date === jour ? 'jour' : date === hier ? 'hier' : 'autre';
   const signe = d?.montant < 0 ? -1 : 1; // un remboursement reste un remboursement
-  formulaire(d ? d.libelle || 'Dépense' : 'Ajouter', html`${rapide ? genres('depense') : ''}${grandMontant('montant', d && Math.abs(d.montant))}
+  formulaire(d ? d.libelle || 'Dépense' : libelle || 'Ajouter', html`${rapide ? genres('depense') : ''}${grandMontant('montant', d ? Math.abs(d.montant) : propose)}
     ${puces('enveloppe', options, autre, 'deux hautes', 'Enveloppe')}
     ${puces('quand', [['jour', 'Aujourd’hui'], ['hier', 'Hier'], ['autre', 'Autre date']], quand, 'trois', 'Date')}
     <div data-autre>${champDate('Date', 'date', date)}</div>`, {
@@ -39,7 +39,7 @@ export function depense(i, { rapide, enveloppe, mois } = {}) {
       if (!(montant > 0)) return 'Note un montant';
       if (!v.enveloppe) return 'Choisis une enveloppe';
       if (!quel) return 'Choisis une date';
-      modifier((s) => { if (d) { if (d.cle && d.enveloppe !== v.enveloppe) s.regles[d.cle] = v.enveloppe; Object.assign(trouver(s.depenses, i), { montant: montant * signe, enveloppe: v.enveloppe, date: quel, auto: false }); } else s.depenses.push({ id: id(), montant, enveloppe: v.enveloppe, date: quel, source: 'main' }); });
+      modifier((s) => { if (d) { if (d.cle && d.enveloppe !== v.enveloppe) s.regles[d.cle] = v.enveloppe; Object.assign(trouver(s.depenses, i), { montant: montant * signe, enveloppe: v.enveloppe, date: quel, auto: false }); } else { const nouveau = id(); s.depenses.push({ id: nouveau, montant, enveloppe: v.enveloppe, date: quel, source: 'main', ...(libelle ? { libelle } : {}) }); fait?.(s, nouveau); } });
       const l = B.enveloppesDuMois(etat, moisDe(quel)).find((x) => x.e.id === v.enveloppe);
       if (l?.e.groupe === 'variable') message(l.reste < 0 ? `${l.e.nom} : ${euros(-l.reste)} de trop` : `${l.e.nom} : reste ${euros(l.reste)}`);
     },

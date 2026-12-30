@@ -104,7 +104,7 @@ export const objectifEmm = (s) => somme(s.emm.objectifs, (o) => o.montant);
 const BASE = { courses: 220, essence: 120, loisirs: 90, sante: 40, vetements: 40, imprevus: 65, epargne: 180 };
 const MINI = { courses: 150, essence: 80, loisirs: 30, sante: 20, vetements: 10, imprevus: 30, epargne: 30 };
 const PLUS = { courses: 0.1, essence: 0, loisirs: 0.2, sante: 0, vetements: 0.1, imprevus: 0.1, epargne: 0.5 };
-const NOMS = { courses: 'Courses', essence: 'Essence', loisirs: 'Loisirs et sorties', sante: 'Santé et beauté', vetements: 'Vêtements', imprevus: 'Imprévus', epargne: 'Épargne' };
+const NOMS = { courses: 'Courses', essence: 'Essence', loisirs: 'Loisirs et sorties', sante: 'Santé et beauté', vetements: 'Shopping', imprevus: 'Imprévus', epargne: 'Épargne' };
 const totalDe = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 const a5 = (n) => Math.max(0, Math.floor(n / 5 + 1e-9) * 5);
 
