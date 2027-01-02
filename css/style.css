@@ -195,6 +195,30 @@ textarea { display: block; width: 100%; min-height: 48px; padding: 12px 14px; bo
 .suivi .semaine { flex: 0 1 350px; min-width: 0; } .suivi .actuel { border: 2px solid var(--prune); }
 .periodes .nom, .periodes .semaine { flex: 1 0 100%; } .periodes .nom { min-height: 44px; } .periodes .semaine { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } .periodes .semaine button { font-size: 14px; }
 
+/* Repas */
+.page-repas .haut .segment { width: min(520px, 100%); } .page-repas .rayon > header { padding-left: 18px; } .page-repas .rayon > header span { font-size: 15px; white-space: nowrap; }
+.centre-outils { justify-content: center; } .centre-outils .periode { min-width: 190px; }
+.moment { min-height: 66px; padding: 8px 8px 8px 18px; display: flex; align-items: center; gap: 8px; } .moment + .moment { border-top: 1px solid var(--trait); }
+.moment > span { width: 38px; flex: none; font-size: 14px; color: var(--gris); } .moment > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.plat { min-height: 48px; padding: 6px 12px; border: 0; border-radius: 16px; background: var(--rose-clair); font-weight: 600; line-height: 1.2; text-align: left; overflow-wrap: anywhere; }
+.libre { min-height: 48px; border: 1.5px dashed var(--rose); border-radius: 16px; background: none; color: var(--prune); display: flex; align-items: center; justify-content: center; }
+button.bilan { font-size: 16px; gap: 2px; } button.bilan strong { font-size: 44px; } button.bilan .ic { color: var(--prune); }
+.page-repas .texte > span { min-width: 0; } .page-repas .ajout input { flex: 1; } .page-repas .texte em { white-space: normal; text-align: right; }
+.plats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.idee { padding: 14px 14px 12px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; } .idee .repere { margin: 0; color: var(--encre); }
+.idee .nom { flex: 1; width: 100%; min-height: 60px; padding: 0; border: 0; background: none; font: 400 23px/1.2 var(--titre); text-align: left; overflow-wrap: anywhere; display: flex; align-items: center; }
+.idee > div { width: 100%; display: flex; align-items: center; justify-content: space-between; } .idee .coeur { margin-left: -12px; }
+.coeur.oui { color: var(--prune); } .coeur.oui .ic { fill: var(--rose-moyen); }
+.deux-listes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; align-items: start; }
+.recette { padding: 0 6px 0 12px; gap: 0; } .page-repas .recette em { white-space: nowrap; } .recette .rond + .rond { color: var(--prune); }
+.filtres input:not([type="radio"]) { flex: 1 1 220px; height: 46px; border-radius: 23px; }
+.tete-recette { display: flex; align-items: center; justify-content: space-between; margin-top: -14px; color: var(--gris); }
+.compte { padding: 8px 10px 8px 20px; display: flex; align-items: center; gap: 8px; } .compte b { flex: 1; }
+.ingredients { margin: 0; padding: 10px 20px 10px 40px; } .ingredients li { padding: 5px 0; } .ingredients li::marker { color: var(--rose-moyen); }
+.etapes-recette { padding-left: 28px; display: flex; flex-direction: column; gap: 10px; line-height: 1.45; } .etapes-recette li::marker { color: var(--prune); font-weight: 700; }
+.ouvrir { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.champ textarea { border: 1px solid var(--trait); border-radius: 18px; background: var(--carte); font-size: 18px; }
+
 /* Onglets */
 #onglets { position: fixed; z-index: 5; inset: auto 0 0; height: calc(88px + var(--bas)); padding: 10px 12px 0; display: flex; justify-content: center; gap: clamp(4px, calc(5vw - 36px), 24px); background: var(--carte); border-top: 1px solid var(--trait); }
 #onglets a { flex: 0 1 108px; min-width: 0; height: 60px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--gris); font-size: 14px; font-weight: 600; text-align: center; line-height: 1.15; text-decoration: none; -webkit-touch-callout: none; }
@@ -223,12 +247,12 @@ select { padding-right: 40px; background: var(--carte) url("data:image/svg+xml,%
 .grand-montant { display: flex; align-items: baseline; justify-content: center; gap: 8px; font: 400 58px/1.1 var(--titre); }
 .grand-montant input:not([type="radio"]) { max-width: 320px; height: 74px; padding: 0; border: 0; border-bottom: 2px solid var(--rose); border-radius: 0; background: none; text-align: center; font: inherit; }
 .puces { display: flex; flex-wrap: wrap; gap: 8px; }
-.deux, .trois, .sept { display: grid; }
-.deux { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trois { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sept { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.deux, .trois, .six, .sept { display: grid; }
+.deux { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trois { grid-template-columns: repeat(3, minmax(0, 1fr)); } .six { grid-template-columns: repeat(6, minmax(0, 1fr)); } .sept { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .puce { position: relative; display: block; min-width: 0; }
 .puce input { position: absolute; inset: 0; margin: 0; opacity: 0; }
 .puce span { min-height: 50px; padding: 4px 18px; border: 1px solid var(--trait); border-radius: 25px; background: var(--carte); font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; }
-.sept .puce span { padding: 4px; }
+.six .puce span, .sept .puce span { padding: 4px; }
 .puce input:checked + span { background: var(--rose); border-color: var(--rose); }
 .puce input:focus-visible + span { outline: 3px solid var(--prune); outline-offset: 2px; }
 .hautes .puce span { min-height: 62px; border-radius: 20px; flex-direction: column; align-items: flex-start; text-align: left; }
@@ -303,13 +327,15 @@ select { padding-right: 40px; background: var(--carte) url("data:image/svg+xml,%
   #onglets { gap: 0; } #onglets { padding-left: 4px; padding-right: 4px; } #onglets a { font-size: 12px; } #onglets span { width: 44px; }
   .jours { grid-template-columns: minmax(0, 1fr); }
   .rayons .colonne { display: contents; }
+  .plats, .deux-listes { grid-template-columns: minmax(0, 1fr); } .idee .nom { min-height: 44px; }
   .ajout { flex-wrap: wrap; } .ajout [name="nom"] { flex: 1 0 100%; } .ajout select { flex: 1; width: 120px; }
   .fiche { flex-direction: column; }
 }
-@media (max-width: 420px) { #onglets a { font-size: 0; } #onglets [aria-current] { font-size: 11px; } }
+@media (max-width: 420px) { #onglets a { font-size: 0; } #onglets span { width: 100%; } #onglets a[aria-current] { flex: 0 0 62px; font-size: 11px; } }
 @media (min-width: 701px) and (max-width: 960px) {
   .colonnes, .grille { gap: 24px 22px; }
   .jours { grid-template-columns: repeat(2, minmax(0, 1fr)); } .reguliers { grid-template-columns: minmax(0, 1fr); }
+  .plats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deux-listes { gap: 16px; }
   .page-accueil .tuile { flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 14px 8px; }
   .page-agenda .rdv { flex-wrap: wrap; padding-bottom: 12px; } .page-agenda .rdv .texte { flex-basis: 100%; } .page-agenda .rdv .second { margin-left: 74px; }
   .page-agenda .calendrier button { height: 50px; }

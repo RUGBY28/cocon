@@ -1,6 +1,6 @@
 # Cocon
 
-Appli web personnelle pour iPad : habitudes, tâches, agenda, budget, liste d'envies et planning de ménage. Tout reste sur l'appareil, rien n'est envoyé.
+Appli web personnelle pour iPad : habitudes, tâches, agenda, budget, liste d'envies, planning de ménage, repas et courses. Tout reste sur l'appareil, rien n'est envoyé.
 
 - **Essayer sur un ordinateur :** `python3 -m http.server 8123` puis http://localhost:8123
 - **Tests :** `node --test tests/`

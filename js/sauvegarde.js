@@ -19,7 +19,8 @@ export function verifier(texte) {
   const s = d?.appli === 'cocon' ? d.etat : null;
   const listes = ['revenus', 'enveloppes', 'depenses', 'habitudes', 'taches', 'rdv'];
   if (!s || !s.pret || !Number.isInteger(s.v) || !listes.every((l) => Array.isArray(s[l]))) return null;
-  if (![s.envies, s.categories, s.menage].every((l) => l === undefined || Array.isArray(l))) return null; // absentes des anciennes sauvegardes
+  if (![s.envies, s.categories, s.menage, s.repas, s.recettes, s.favoris, s.cachees, s.courses].every((l) => l === undefined || Array.isArray(l))) return null; // absentes des anciennes sauvegardes
+  if (s.rayons !== undefined && (!s.rayons || typeof s.rayons !== 'object')) return null;
   return { date: d.date, etat: s, photos: photosValides(d.photos) };
 }
 export function restaurer(vide) {
