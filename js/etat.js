@@ -3,9 +3,10 @@
 import { revenus } from './budget.js';
 import { categoriesDepart } from './envies.js';
 
-export const VERSION = 2;
+export const VERSION = 3;
 export const MIGRATIONS = {
   2: (s) => { s.envies ??= []; s.categories ??= s.pret ? categoriesDepart(s.enveloppes || [], id) : []; }, // Want to buy
+  3: (s) => { s.menage ??= []; }, // planning de ménage
 };
 
 export const id = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2));
@@ -18,6 +19,7 @@ export const etatNeuf = () => ({
   imports: [], regles: {}, // relevés déjà lus, et où ranger chaque commerçant
   habitudes: [], themes: [], taches: [], rdv: [],
   envies: [], categories: [], noteSans: '', envieDans: null, // Want to buy ; les photos sont gardées à part (photos.js)
+  menage: [], // planning de ménage
   sauvegarde: { derniere: null, plusTard: null },
 });
 

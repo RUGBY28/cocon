@@ -5,6 +5,7 @@ import * as B from './budget.js';
 import { aujourdhui, ajouterJours, moisDe, moisSeul } from './dates.js';
 import { html, euros, nombre, champ, champMontant, champDate, grandMontant, puces, groupe, choixMois, formulaire, feuille, confirmer, message, lireMontant, titre, icone } from './ui.js';
 import { ajouterAuCalendrier } from './calendrier.js';
+import { RYTHMES, JOURS } from './menage.js';
 
 const trouver = (liste, i) => liste.find((x) => x.id === i);
 const retirer = (liste, i) => { const k = liste.findIndex((x) => x.id === i); if (k >= 0) liste.splice(k, 1); };
@@ -88,6 +89,21 @@ export function habitude(i) {
   });
 }
 export const cocherHabitude = (i, jour) => modifier((s) => { const f = trouver(s.habitudes, i).faits; if (f[jour]) delete f[jour]; else f[jour] = 1; });
+
+export function menage(i, { rythme, jour } = {}) {
+  const t = i && trouver(etat.menage, i), choisis = t ? t.jours : jour ? [Number(jour)] : [];
+  formulaire(t ? 'Tâche' : 'Nouvelle tâche', html`${champ('Tâche', 'nom', t?.nom, 'maxlength="60"')}
+    ${groupe('Quand', puces('rythme', Object.entries(RYTHMES), t?.rythme || rythme || 'semaine', 'deux', 'Quand'))}
+    <div data-jours>${groupe('Jours', html`<div class="puces sept" role="group" aria-label="Jours">${JOURS.map((nom, n) => html`<label class="puce"><input type="checkbox" name="jours" value="${n}" aria-label="${nom}" ${choisis.includes(n) ? html`checked` : ''}><span>${nom[0]}</span></label>`)}</div>`)}</div>`, {
+    saisie: (v, form) => { form.querySelector('[data-jours]').hidden = v.rythme !== 'semaine'; },
+    valider: (v, form) => {
+      const nom = v.nom.trim(), jours = v.rythme === 'semaine' ? [...form.querySelectorAll('[name=jours]:checked')].map((x) => Number(x.value)) : [];
+      if (!nom) return 'Note la tâche'; if (v.rythme === 'semaine' && !jours.length) return 'Choisis un jour';
+      modifier((s) => { const x = { nom, rythme: v.rythme, jours }; if (t) Object.assign(trouver(s.menage, i), x); else s.menage.push({ id: id(), faits: {}, ...x }); });
+    },
+    supprimer: t && (() => effacer('menage', i, 'Tâche supprimée')),
+  });
+}
 
 export function theme(i) {
   const t = i && trouver(etat.themes, i);
